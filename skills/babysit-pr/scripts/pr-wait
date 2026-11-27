@@ -590,6 +590,7 @@ class Watcher:
             f"required {sum(bucket(n) in ('pass', 'skipping') for n in self.required)}/{len(self.required)} green"
             if self.required
             else "",
+            "no pipeline, so no CI" if checks.get("pipeline", {}).get("description") == "no pipeline" and green else "",
             f"{len(unresolved)} unresolved threads",
             f"merge state {merge_state}",
             "draft" if pr["draft"] else "",
