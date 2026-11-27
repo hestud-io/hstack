@@ -1,12 +1,12 @@
 ---
 name: leaving-pr-comments
-description: Use whenever leaving comments on GitHub.
+description: Use whenever leaving comments on a GitHub PR or GitLab MR.
 ---
 
 # Leaving PR Comments
 
 Prefix every agent-authored comment left on the user's behalf with this GitHub
-note callout:
+note callout (GitLab shows it as a plain blockquote, which is fine):
 
 ```md
 > [!NOTE]
@@ -40,5 +40,7 @@ Write the comment itself in a direct style:
 - Distinguish verified facts from judgment.
 
 Preview the final Markdown before posting so quoting and blank lines render as
-shown. After posting, verify that GitHub returned the comment or review URL.
+shown. After posting, verify that the forge returned the comment or review URL. On
+GitLab use `glab mr note create`, `--reply <discussion-id>` for threads, and
+`glab mr note resolve` (see [forge](../_shared/forge.md)).
 Resolve a review thread only after its response was posted successfully.
