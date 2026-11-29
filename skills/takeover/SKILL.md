@@ -5,6 +5,8 @@ description: Take over existing work. Use when the user asks to take over a PR, 
 
 # Takeover
 
+Works on PRs and MRs. Pick `gh` or `glab` with [forge](../_shared/forge.md).
+
 Take responsibility for finishing the original goal while preserving the
 original contributors' credit. Do not defend an implementation just because
 another agent already built it.

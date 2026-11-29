@@ -1,9 +1,12 @@
 ---
 name: babysit-pr
-description: Monitor a pull request through review and CI. Use when the user asks to monitor, watch, or babysit a PR.
+description: Monitor a pull request or merge request through review and CI. Use when the user asks to monitor, watch, or babysit a PR or MR.
 ---
 
 # Babysit PR
+
+Works on GitHub PRs and GitLab MRs. Pick `gh` or `glab` with
+[forge](../_shared/forge.md).
 
 Many repos have AI review bots. They're helpful, even if they are not always
 right.
@@ -11,8 +14,9 @@ right.
 ## Waiting
 
 Never write your own watcher, polling loop, or `sleep` loop. Use one watcher
-per PR: `watch_pull_request` in T3 Code, `pr-wait` everywhere else. Never run
-both on the same PR. Every watcher on a GitHub account shares one rate limit.
+per PR/MR: `watch_pull_request` in T3 Code (GitHub only), `pr-wait` everywhere
+else, including all GitLab MRs. Never run both on the same PR. Every watcher on
+an account shares one rate limit.
 
 ### In T3 Code: `watch_pull_request`
 
@@ -22,7 +26,7 @@ a check fails, the required checks pass, someone comments or reviews, or the
 branch conflicts.
 
 - **Only the thread that owns the PR watches it.** If you are a delegated
-  child task (a reviewer, a Sol round, any `delegate_task` child), never call
+  child task (a reviewer, any `delegate_task` child), never call
   `watch_pull_request`. The parent owns the PR. Do not watch PRs you are not
   working on.
 - **A wake is news, not a merge decision.** Check the merge gate yourself.
@@ -41,17 +45,17 @@ Wait with `scripts/pr-wait` from this skill's directory (use its absolute
 path).
 
 ```bash
-pr-wait <pr> [--repo owner/name] [--until ready|green|any-change]
+pr-wait <pr> [--repo owner/name | group/project] [--forge github|gitlab] [--until green|any-change]
 ```
 
-It prints one line per real event. It exits 0 when the `--until` condition is
-met or the PR merges, 1 when it needs you (a required check failed, conflicts,
-unresolved threads, PR closed), and 2 on bad input.
+It picks the forge from the URL, `--forge`, or the origin remote (see
+[forge](../_shared/forge.md)). It prints one line per real event. It exits 0
+when the `--until` condition is met or the PR/MR merges, 1 when it needs you (a
+check failed, conflicts, PR/MR closed), and 2 on bad input.
 
-- `ready` (default): required checks green, Greptile or Macroscope reviewed the
-  head, and no unresolved threads. Use this to babysit.
-- `green`: required checks only. Use it when the repo has no Greptile or
-  Macroscope.
+- `green` (default): required checks green on the head (on GitLab, the head
+  pipeline), no unresolved threads, and not BEHIND. Unresolved threads or BEHIND
+  exit 1.
 - `any-change`: exit on the first event.
 
 In Claude Code, run it with the Monitor tool (`timeout_ms: 3600000`), so each
@@ -68,6 +72,9 @@ message. Never post or say "still waiting".
 
 ## GitHub rate limits
 
+GitHub only. GitLab has no GraphQL split: `glab api` and `glab mr` share one
+REST limit. On a 429, wait and retry once.
+
 `gh pr create`, `gh pr view`, and `gh pr checks` use GraphQL. When GraphQL is
 used up, the REST limit is separate and usually still has room. Use
 `gh api repos/<owner>/<repo>/pulls/<n>` to read a PR, and
@@ -75,13 +82,12 @@ used up, the REST limit is separate and usually still has room. Use
 
 ## Reviews
 
-Only act on checks and comments newer than the latest push. Verify every bot
+Only act on checks and comments newer than the latest push. Threads: on
+GitHub use GraphQL `reviewThreads`. On GitLab use
+`glab mr note list <n> --state unresolved`. Verify every bot
 finding against the source before changing code. Fix real findings and CI
 failures, distinguish repository failures from infrastructure flakes, and reply
 with a written reason when dismissing false positives.
-
-If the repo has `.macroscope/check-run-agents/*.md`, read those rules before you
-reply to a Macroscope finding. Its findings cite them.
 
 CodeRabbit is advisory. Treat its findings like any other finding, but never
 wait for it and never hold a merge for it.
@@ -102,15 +108,16 @@ narrows code.
 ## Base branch and merging
 
 Keep an eye on changes to `main` and rebase when needed. `pr-wait` reports when
-new base commits touch this PR's files, and when the PR becomes BEHIND or DIRTY.
-`watch_pull_request` reports conflicts only, so check for BEHIND yourself
-before you call the PR ready.
+new base commits touch this PR's files, and when the PR/MR becomes BEHIND or
+DIRTY. On GitLab, BEHIND is `detailed_merge_status: need_rebase` and DIRTY is
+`has_conflicts`. `watch_pull_request` reports conflicts only, so check for
+BEHIND yourself before you call the PR ready.
 If an overlapping PR makes this one obsolete, stop monitoring, report it to the
 user, and ask before closing the PR unless closure was explicitly authorized.
 
 If nothing has changed, stay quiet rather than posting filler comments. Stop
-when `pr-wait` exits 0, or in T3 Code when the merge gate passes on the latest
-head. Merge only when the user explicitly requested it;
+when `pr-wait` exits 0 and the merge gate passes, or in T3 Code when the merge
+gate passes on the latest head. Merge only when the user explicitly requested it;
 otherwise report that the PR is ready. Right before a merge, run `git fetch` and
 check the PR again. Never merge when it is BEHIND or DIRTY, or when base commits
 that landed after the last green run touch this PR's files. Rebase, push, and

@@ -7,6 +7,8 @@ description: >-
 
 # Modernize
 
+Works on PRs and MRs. Pick `gh` or `glab` with [forge](../_shared/forge.md).
+
 Modernize the idea, not just the branch. A clean rebase does not prove that the
 PR still belongs in the product.
 
