@@ -1,9 +1,12 @@
 ---
 name: file-pr
-description: File a concise pull request. Use when the user asks to file, open, or create a PR.
+description: File a concise pull request or merge request. Use when the user asks to file, open, or create a PR or MR.
 ---
 
 # File PR
+
+Pick `gh` or `glab` with [forge](../_shared/forge.md). On GitLab the MR
+description goes through `glab mr create --description-file`.
 
 Before filing, check whether a PR for this branch already exists. Review the
 diff locally against the base branch (usually `origin/main`) to make sure its
@@ -41,7 +44,7 @@ If model identity is unavailable, name the harness without guessing a model.
 Before submission, check the title, description, quotes, and attachments for
 secrets and private details.
 
-Open a real PR rather than a draft so review bots run. If `gh pr create` fails
+Open a real PR/MR, not a draft. On GitHub, if `gh pr create` fails
 because the GraphQL rate limit is used up, open it through REST with
 `gh api repos/<owner>/<repo>/pulls -f title=... -f head=... -f base=... -F body=@<file>`. If the user also asked
 to babysit it, continue with the `babysit-pr` skill.
