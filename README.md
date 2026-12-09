@@ -16,9 +16,8 @@ not.
 | `takeover` | "take over" | Finishes someone else's PR, branch, or agent thread, and keeps their credit. |
 | `babysit-pr` | "babysit" | Watches a PR/MR through CI and review, and fixes the real findings. |
 | `modernize` | "modernize" | Rebases an old PR and decides if it should still exist. |
+| `council` | "council" | Gets reviews from Claude Fable and Gemini 4 Neon (through `agy`) in parallel, and fixes until they agree. |
 | `leaving-pr-comments` | (automatic) | Formats comments that an agent posts on your behalf. |
-
-`council` is disabled. See [disabled/](disabled/README.md).
 
 Some skills call others. Install the ones they need too:
 
@@ -43,6 +42,8 @@ cp -R hstack/skills/* ~/.codex/skills/    # Codex
   (`glab`) for GitLab repos. The skills pick one from `git remote get-url origin`:
   `github.com` means `gh`, anything else means `glab`.
 - `python3` for `babysit-pr`'s `pr-wait` script.
+- `council` needs the Antigravity CLI (`agy`), signed in, for Gemini 4 Neon.
+  In T3 Code, the Antigravity provider is enough.
 - `sol-loop` runs a reviewer subagent. The default is a Claude Fable subagent
   through Claude Code's Agent tool. Name another model to override it.
 

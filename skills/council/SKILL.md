@@ -10,16 +10,33 @@ relevant checks. Give council the updated implementation; do not defer known
 fixes until reviews return. If the user wants to discard the implementation
 and explore new ideas, skip fixes to code being replaced.
 
-Bring in three delegates to help with the user's request, usually for review
-or feedback. Use one strong model from each of three different providers, at
-high reasoning effort. If the user's instructions name council members, use
-those. Otherwise pick the latest flagship model from each provider, for
-example Claude Opus, GPT Sol, and Gemini Pro.
+Bring in delegates from different providers to help with the user's request,
+usually for review or feedback, at high reasoning effort. If the user's
+instructions name council members, use those. Otherwise the council is:
+
+| Delegate | Provider | How to run it |
+| --- | --- | --- |
+| Claude Fable | Anthropic | T3: model `claude-fable-5-2`, effort `high`. Agent tool: `model: "fable"` |
+| Gemini 4 Neon | Google, through Antigravity | T3: model `gemini-4-neon`, `thought_level: high`. `agy` CLI: `gemini-4-neon-high` |
+
+If a third provider is enabled, such as Codex with GPT Sol, add its flagship
+model as a third delegate.
 
 In T3 Code, use `orchestrator_capabilities` to resolve the models, then
-`delegate_task` to start one delegate per model in parallel. Elsewhere, use
-the harness's subagent tools. If you cannot reach three providers, or a named
-member is unavailable, report it instead of substituting.
+`delegate_task` to start one delegate per model in parallel. Gemini 4 Neon is
+provider `antigravity`, model `gemini-4-neon`, option `thought_level: high`.
+
+Elsewhere, use the harness's subagent tools for Claude. Run Gemini with the
+`agy` CLI in a background shell, read-only, from the repository root:
+
+```bash
+agy --model gemini-4-neon-high --mode plan --print-timeout 0 -p "<brief>"
+```
+
+The CLI model id includes the thought level. Put `-p "<brief>"` last: `-p`
+takes the next argument as the prompt. If `agy` is not installed or
+not signed in, or a named member is unavailable, report it instead of
+substituting.
 
 Give each delegate the request and relevant context. For review or feedback,
 keep their work read-only. Collect their responses and summarize the useful
@@ -45,9 +62,8 @@ Rounds: 2
 
 | Delegate | Round 1 | Round 2 |
 | --- | --- | --- |
-| Claude Opus | 7/10 | 9/10 |
-| GPT Sol | 8/10 | 10/10 |
-| Gemini Pro | 7/10 | 9/10 |
+| Claude Fable | 7/10 | 9/10 |
+| Gemini 4 Neon | 8/10 | 10/10 |
 ```
 
 If a delegate gives no score, write `no score`. Do not invent one.
