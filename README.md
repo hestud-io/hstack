@@ -5,6 +5,10 @@ in Claude Code and Codex, on GitHub and GitLab. Some use [T3 Code](https://githu
 features when they are available and fall back to native tools when they are
 not.
 
+These skills work best with [T3 Code](https://github.com/pingdotgg/t3code).
+There, they watch PRs with `watch_pull_request` and run reviewers and council
+members with `delegate_task`. Elsewhere, they fall back to slower native tools.
+
 ## Skills
 
 | Skill | Say | What it does |
@@ -16,6 +20,7 @@ not.
 | `takeover` | "take over" | Finishes someone else's PR, branch, or agent thread, and keeps their credit. |
 | `babysit-pr` | "babysit" | Watches a PR/MR through CI and review, and fixes the real findings. |
 | `modernize` | "modernize" | Rebases an old PR and decides if it should still exist. |
+| `catch-up` | "catch up" | Gets you back into an old thread: drops and cleans up obsolete work, or modernizes it and summarizes where it stands. |
 | `council` | "council" | Gets reviews from Claude Fable and Gemini 4 Neon (through `agy`) in parallel, and fixes until they agree. |
 | `leaving-pr-comments` | (automatic) | Formats comments that an agent posts on your behalf. |
 
@@ -24,7 +29,7 @@ Some skills call others. Install the ones they need too:
 - `full-send` uses `sol-loop`, `file-pr`, and `babysit-pr`.
 - `full-stop` uses `full-send`.
 - `takeover` uses `modernize`, `file-pr`, `babysit-pr`, and `leaving-pr-comments`.
-- `file-pr`, `babysit-pr`, and `modernize` use `leaving-pr-comments`.
+- `file-pr`, `babysit-pr`, `modernize`, and `catch-up` use `leaving-pr-comments`.
 - Most skills read `_shared/forge.md`, which says when to use `gh` or `glab`. The copy commands below include it, because skills link to it by relative path (`../_shared/forge.md`), so it must sit beside them in `~/.claude/skills`.
 
 ## Install
