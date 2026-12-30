@@ -1,5 +1,10 @@
 # Forge: GitHub or GitLab
 
+**In T3 Code, use its tools, on GitHub and on GitLab:** `pull_request_create`,
+`pull_request_read`, `pull_request_merge`, `pull_request_update`, `ci_logs` and
+`watch_pull_request` (load them with ToolSearch). The CLI table below is for
+what they do not cover, and for sessions outside T3 Code.
+
 Skills say "PR/MR". Pick the CLI once, from the origin remote:
 
 ```bash

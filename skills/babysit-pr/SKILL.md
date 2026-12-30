@@ -5,19 +5,19 @@ description: Monitor a pull request or merge request through review and CI. Use 
 
 # Babysit PR
 
-Works on GitHub PRs and GitLab MRs. Pick `gh` or `glab` with
+Works on GitHub PRs and GitLab MRs. Pick the T3 Code tools, `gh` or `glab` with
 [forge](../_shared/forge.md).
 
 ## Waiting
 
 Never write your own polling or `sleep` loop. Use one watcher per PR/MR:
 
-- **In T3 Code (GitHub only):** Handle current checks and comments first, then
+- **In T3 Code (GitHub and GitLab):** Handle current checks and comments first, then
   call `watch_pull_request` and end your turn. Call `unwatch_pull_request`
   before handing off, blocking, or asking the user a question. Only the thread
   that owns the PR watches it: a delegated child task never calls
   `watch_pull_request`.
-- **Everywhere else, including all GitLab MRs:** Run
+- **Only outside T3 Code:** Run
   `scripts/pr-wait <pr> [--repo owner/name | group/project] [--forge github|gitlab] [--until green|any-change]`
   from this skill's directory (exit 0 = green/merged, 1 = needs action, 2 = bad
   input). `green` (default) means required checks green on the head (on
