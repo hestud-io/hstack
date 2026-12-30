@@ -30,7 +30,7 @@ Never merge it. Pick `gh` or `glab` with [forge](../_shared/forge.md).
    (`Tests kept: none` is fine), and your model/harness blurb. Attach
    screenshots when they help and you have a way to upload them.
 4. **Babysit to ready:** Once the PR is filed, use `babysit-pr`
-   (`watch_pull_request` in T3 Code on GitHub, `pr-wait` elsewhere) to monitor
+   (`watch_pull_request` in T3 Code, also on GitLab; `pr-wait` elsewhere) to monitor
    CI and review. Prove any fixes before pushing.
 5. **Stop at the gate:** Confirm on the live forge that the PR/MR is open, up
    to date with the base branch, mergeable, not draft/`WIP:`, auto-merge is

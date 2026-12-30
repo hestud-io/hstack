@@ -6,8 +6,8 @@ description: Trigger this if the user says 'full send'.
 # Full Send
 
 Complete the task end-to-end unattended, from current state to a merged PR/MR.
-Only assume this autonomy when the user explicitly says "full send". Pick `gh`
-or `glab` with [forge](../_shared/forge.md).
+Only assume this autonomy when the user explicitly says "full send". Pick the T3
+Code tools, `gh` or `glab` with [forge](../_shared/forge.md).
 
 ## Permissions granted
 
@@ -30,10 +30,11 @@ or `glab` with [forge](../_shared/forge.md).
    (`Tests kept: none` is fine), and your model/harness blurb. Attach
    screenshots when they help and you have a way to upload them.
 4. **Babysit to green:** Once the PR is filed, use `babysit-pr`
-   (`watch_pull_request` in T3 Code on GitHub, `pr-wait` elsewhere) to stay
+   (`watch_pull_request` in T3 Code, also on GitLab; `pr-wait` elsewhere) to stay
    active through CI and review. Prove any fixes before pushing.
 5. **Merge:** When the merge gate passes, merge via the repo's normal method
-   (never `--admin`). On GitLab, always pass `--auto-merge=false`. If a merge
+   (never `--admin`): `pull_request_merge` in T3 Code. With `glab`, always pass
+   `--auto-merge=false`. If a merge
    queue or auto-merge is used, wait until the forge shows the PR/MR as merged.
 6. **Report:** Share the PR link, merge commit, proof, and decisions made.
 
